@@ -1,0 +1,92 @@
+.moment-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 150px;
+  gap: 40px;
+}
+
+@media (min-width: 768px) {
+  .moment-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .moment-row:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+}
+
+.moment-visual {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+@media (min-width: 768px) {
+  .moment-visual {
+    width: 45%;
+    height: 600px;
+  }
+}
+
+.moment-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.moment-visual:hover img {
+  transform: scale(1.03);
+}
+
+/* Animation styles */
+.moment-visual.animate-in {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.moment-visual.animate-in.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.moment-row:nth-child(even) .moment-visual.animate-in {
+  transform: translateX(40px);
+}
+
+.moment-row:nth-child(even) .moment-visual.animate-in.visible {
+  transform: translateX(0);
+}
+
+.moment-text {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+}
+
+@media (min-width: 768px) {
+  .moment-text {
+    width: 45%;
+    text-align: left;
+    padding: 0;
+  }
+}
+
+.moment-text.animate-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease 0.2s,
+    transform 0.8s ease 0.2s;
+}
+
+.moment-text.animate-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

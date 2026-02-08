@@ -1,0 +1,5 @@
+.message-section {
+  background: var(--accent-red);
+  color: white;
+  text-align: center;
+}
